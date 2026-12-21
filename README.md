@@ -31,7 +31,7 @@ In another terminal, check the bridge:
 curl http://127.0.0.1:4545/health
 ```
 
-WaitPlay starts in the lower-right corner. The Smart feed can be explored without connecting a YouTube account. To use account feeds and the API-backed Smart cards, follow [YouTube account setup](docs/youtube-setup.md).
+WaitPlay starts in the lower-right corner. Smart Normal can use YouTube search without an account. Smart Scroll, API-backed Smart cards, and My Feed require each user to connect their own account; follow [YouTube account setup](docs/youtube-setup.md).
 
 ## Connect your agent
 
