@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; frame-src http://127.0.0.1:* https://www.youtube.com https://www.youtube-nocookie.com; img-src 'self' data: https://i.ytimg.com https://yt3.ggpht.com https://*.googleusercontent.com;"
+    />
+    <title>WaitPlay</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell state-idle mode-card">
+      <!-- Compact Dynamic Island Pill -->
+      <div class="island-pill" id="island-pill" role="button" tabindex="0" aria-label="Expand WaitPlay">
+        <span class="pill-drag-zone">
+          <span class="status-dot" id="pill-dot"></span>
+          <span class="pill-label" id="pill-label">WaitPlay</span>
+        </span>
+        <button type="button" class="pill-expand-btn" id="btn-pill-expand" aria-label="Expand">
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+            <path d="M4.2 6.3L8 10.1l3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Expanded Liquid Glass Card -->
+      <div class="island-card" id="island-card">
+        <header class="glass-header">
+          <div class="header-left">
+            <button type="button" class="orb-btn" id="btn-topic-toggle" title="Ready — click to edit Smart query" aria-label="Edit Smart Context topic">
+              <span class="status-orb" id="status-orb"></span>
+            </button>
+            <button type="button" class="keep-chip hidden" id="btn-keep" title="Keep open">
+              Keep
+            </button>
+          </div>
+
+          <div class="mode-capsule" id="mode-capsule" role="tablist" aria-label="Mode">
+            <span class="capsule-thumb" id="capsule-thumb" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-smart" class="capsule-btn active" aria-selected="true" title="Smart Context Shorts">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <path d="M8.8 1.9L3.6 9h4.1l-.5 5.1 5.2-7.1H8.3l.5-5.1z" fill="currentColor" />
+              </svg>
+              <span>Smart</span>
+            </button>
+            <button type="button" role="tab" id="tab-feed" class="capsule-btn" aria-selected="false" title="My YouTube Feed">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <rect x="2" y="2.5" width="5" height="4.5" rx="1.2" fill="currentColor" />
+                <rect x="9" y="2.5" width="5" height="4.5" rx="1.2" fill="currentColor" />
+                <rect x="2" y="9" width="5" height="4.5" rx="1.2" fill="currentColor" />
+                <rect x="9" y="9" width="5" height="4.5" rx="1.2" fill="currentColor" />
+              </svg>
+              <span>Feed</span>
+            </button>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="glass-icon" id="btn-autohide" title="Auto-hide on Done (ON)" aria-label="Toggle auto-hide" aria-pressed="true">
+              <svg viewBox="0 0 16 16" width="12.5" height="12.5" aria-hidden="true">
+                <path d="M9.6 2.8l3.6 3.6-1.2 1.2-.9-.3-2.6 2.6.2 1.6-1 1-2.5-2.5-2.9 2.9-.7-.7 2.9-2.9L2 6.8l1-1 1.6.2 2.6-2.6-.3-.9 1.2-1.2z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="glass-icon" id="btn-collapse" title="Collapse to pill" aria-label="Collapse to pill">
+              <svg viewBox="0 0 16 16" width="12.5" height="12.5" aria-hidden="true">
+                <path d="M4.2 9.7L8 5.9l3.8 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+            </button>
+            <button type="button" class="glass-icon glass-icon-close" id="btn-hide" title="Dismiss" aria-label="Dismiss">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="progress-rail" aria-hidden="true">
+          <div class="progress-fill" id="autohide-bar"></div>
+        </div>
+
+        <form class="topic-popover hidden" id="topic-popover">
+          <div class="topic-row">
+            <input type="text" id="topic-input" placeholder="Search topic…" autocomplete="off" spellcheck="false" />
+            <button type="button" class="fresh-toggle active" id="btn-latest" title="Prioritize latest videos (this year)" aria-pressed="true">Latest</button>
+          </div>
+          <div class="topic-meta-row">
+            <div class="filter-pills" role="group" aria-label="Duration filter">
+              <button type="button" class="filter-pill active" data-filter="short" title="Videos under 4 minutes">&lt;4m</button>
+              <button type="button" class="filter-pill" data-filter="shorts" title="YouTube Shorts">Shorts</button>
+              <button type="button" class="filter-pill" data-filter="all" title="All videos">All</button>
+            </div>
+            <div class="suggestion-chips" id="suggestion-chips" aria-label="Session suggestions"></div>
+          </div>
+        </form>
+
+        <main class="stage">
+          <div class="smart-floating-bar hidden" id="smart-controls">
+              <span class="smart-feed-title" id="smart-feed-title">Smart picks</span>
+              <div class="smart-feed-actions">
+                <button type="button" class="glass-icon" id="btn-smart-refresh" title="Refresh Smart picks" aria-label="Refresh Smart picks">↻</button>
+                <div class="view-switch" id="smart-view-switch" role="group" aria-label="Smart feed view" data-view="normal">
+                  <span class="view-switch-thumb" aria-hidden="true"></span>
+                  <button type="button" class="view-switch-option" id="btn-smart-normal" aria-pressed="true">Normal</button>
+                  <button type="button" class="view-switch-option" id="btn-smart-scroll" aria-pressed="false">Scroll</button>
+                </div>
+              </div>
+          </div>
+          <section class="smart-panel hidden" id="smart-panel" aria-label="Smart feed">
+            <div class="feed-status hidden" id="smart-status"></div>
+            <div class="media-grid deck-mode" id="smart-list"></div>
+          </section>
+          <!-- My Feed Visual Surface -->
+          <section class="feed-panel hidden" id="feed-panel" aria-label="My Feed">
+            <!-- OAuth Setup -->
+            <div class="oauth-sheet hidden" id="oauth-setup-view">
+              <div class="oauth-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                  <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" />
+                  <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </div>
+              <h1 class="oauth-title">Connect YouTube</h1>
+              <button type="button" class="glass-cta" id="btn-import-json">
+                Import OAuth JSON
+              </button>
+              <form id="oauth-form" class="oauth-form">
+                <input type="text" id="input-client-id" placeholder="Client ID" autocomplete="off" spellcheck="false" />
+                <input type="password" id="input-client-secret" placeholder="Client Secret (optional)" autocomplete="off" spellcheck="false" />
+                <button type="submit" class="glass-sub-btn">Save</button>
+              </form>
+              <p class="oauth-error hidden" id="oauth-setup-error"></p>
+              <button type="button" class="subtle-link" id="btn-open-console">Google Cloud Console ↗</button>
+            </div>
+
+            <!-- OAuth Sign-In -->
+            <div class="oauth-sheet hidden" id="oauth-signin-view">
+              <div class="oauth-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M5 19c1.2-3.4 4-5 7-5s5.8 1.6 7 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h1 class="oauth-title" id="oauth-signin-title">Sign In</h1>
+              <button type="button" class="glass-cta" id="btn-google-signin">
+                Continue in Browser
+              </button>
+              <button type="button" class="glass-sub-btn hidden" id="btn-cancel-signin">
+                Cancel
+              </button>
+              <p class="oauth-error hidden" id="oauth-signin-error"></p>
+              <button type="button" class="subtle-link" id="btn-edit-creds">Change credentials</button>
+            </div>
+
+            <!-- Signed-In Visual Grid -->
+            <div class="feed-view hidden" id="feed-view">
+              <div class="feed-floating-bar">
+                <div class="sub-pills">
+                  <button type="button" class="sub-pill active" data-subtab="subscriptions">Subs</button>
+                  <button type="button" class="sub-pill" data-subtab="liked">Liked</button>
+                  <button type="button" class="sub-pill" data-subtab="playlists">Lists</button>
+                </div>
+
+                <div class="feed-mini-actions">
+                  <div class="view-switch" id="feed-view-switch" role="group" aria-label="My Feed view" data-view="scroll">
+                    <span class="view-switch-thumb" aria-hidden="true"></span>
+                    <button type="button" class="view-switch-option" id="btn-feed-normal" aria-pressed="false">Normal</button>
+                    <button type="button" class="view-switch-option" id="btn-feed-scroll" aria-pressed="true">Scroll</button>
+                  </div>
+                  <button type="button" class="glass-icon" id="btn-feed-refresh" title="Refresh" aria-label="Refresh feed">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                      <path d="M12.5 8a4.5 4.5 0 1 1-1.32-3.18M12.5 3.5v2.7H9.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    </svg>
+                  </button>
+                  <button type="button" class="avatar-btn" id="btn-sign-out" title="Sign out" aria-label="Sign out">
+                    <img class="avatar-img hidden" id="account-avatar" alt="" />
+                    <span class="avatar-fallback" id="avatar-fallback">•</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="playlist-crumb hidden" id="playlist-header">
+                <button type="button" class="floating-chip" id="btn-back-playlists">‹ Lists</button>
+                <span class="crumb-title" id="playlist-header-title"></span>
+              </div>
+
+              <div class="feed-status hidden" id="feed-status"></div>
+              <div class="media-grid" id="feed-list"></div>
+            </div>
+          </section>
+
+          <!-- Full-Bleed Webview Player -->
+          <div class="webview-wrap" id="webview-wrap">
+            <div class="player-nav-bar" id="player-nav-bar">
+              <div class="player-nav-left">
+                <button type="button" class="nav-pill hidden" id="btn-back-to-feed" title="Back to Feed">
+                  <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+                    <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                  <span>Feed</span>
+                </button>
+                <button type="button" class="nav-icon-btn" id="btn-back" title="Back" aria-label="Back">
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                </button>
+                <button type="button" class="nav-icon-btn" id="btn-reload" title="Reload (keeps timestamp)" aria-label="Reload">
+                  <svg viewBox="0 0 16 16" width="11.5" height="11.5" aria-hidden="true">
+                    <path d="M12.5 8a4.5 4.5 0 1 1-1.32-3.18M12.5 3.5v2.7H9.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="feed-stepper hidden" id="feed-stepper" aria-label="Feed navigation">
+                <button type="button" class="nav-icon-btn stepper-prev" id="btn-feed-prev" title="Previous video (↑)" aria-label="Previous video">
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M4.2 9.8L8 6l3.8 3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                </button>
+                <button type="button" class="nav-icon-btn stepper-next" id="btn-feed-next" title="Next video (↓)" aria-label="Next video">
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M4.2 6.2L8 10l3.8-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="webview-frame">
+              <webview
+                id="yt-webview"
+                partition="persist:youtube"
+                src="https://m.youtube.com"
+                allowpopups
+              ></webview>
+
+              <div class="new-topic-toast hidden" id="new-topic-toast" role="status" aria-live="polite">
+                <span class="toast-dot" aria-hidden="true"></span>
+                <span class="toast-label" id="toast-label"></span>
+                <button type="button" class="toast-switch" id="btn-toast-switch">Switch</button>
+                <button type="button" class="toast-dismiss" id="btn-toast-dismiss" aria-label="Keep watching">×</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="feed-ranking.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

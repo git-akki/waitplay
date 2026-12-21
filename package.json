@@ -1,0 +1,13 @@
+{
+  "name": "waitplay",
+  "version": "0.1.0",
+  "description": "Compact always-on-top YouTube companion mini-player for AI coding waits",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "electron": "45.8.2"
+  }
+}

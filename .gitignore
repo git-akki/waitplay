@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.pyc
+coverage/
+dist/
+out/
+*.dmg
+*.app/
+waitplay-oauth.json
+client_secret*.json
+credentials*.json
+*.local.json
