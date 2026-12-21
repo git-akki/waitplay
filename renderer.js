@@ -1486,7 +1486,7 @@ btnEditCreds.addEventListener('click', () => {
 });
 
 btnPrivacyPolicy.addEventListener('click', () => {
-  window.waitplayAPI.openExternal('https://git-akki.github.io/waitplay/privacy.html');
+  window.waitplayAPI.openExternal('https://www.buildwithakash.in/waitplay/privacy');
 });
 
 btnUseDefaultClient.addEventListener('click', async () => {

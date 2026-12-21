@@ -4,7 +4,7 @@ Open **My Feed** and choose **Continue with Google**. Sign in with your own Goog
 
 Smart Normal can use YouTube search without signing in. Smart Scroll, API-backed Smart cards, and My Feed require sign-in. My Feed shows subscriptions, liked videos, and playlists. The YouTube Data API does not provide the algorithmic Home feed or Watch Later to this app.
 
-WaitPlay opens your default browser for authorization and returns through a loopback callback. Your access and refresh tokens, feed cache, and local profile are stored on your computer, outside the repository. See the [privacy policy](https://git-akki.github.io/waitplay/privacy.html).
+WaitPlay opens your default browser for authorization and returns through a loopback callback. Your access and refresh tokens, feed cache, and local profile are stored on your computer, outside the repository. See the [privacy policy](https://www.buildwithakash.in/waitplay/privacy).
 
 ## Advanced: use your own Google Cloud project
 

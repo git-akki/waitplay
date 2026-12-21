@@ -73,7 +73,7 @@ npm start
 
 Start with [AGENTS.md](AGENTS.md) for the architecture and agent contribution rules, [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, and [SECURITY.md](SECURITY.md) for reporting security issues. Licensed under [MIT](LICENSE).
 
-[WaitPlay site](https://git-akki.github.io/waitplay/) · [Privacy policy](https://git-akki.github.io/waitplay/privacy.html)
+[WaitPlay site](https://www.buildwithakash.in/waitplay/) · [Privacy policy](https://www.buildwithakash.in/waitplay/privacy)
 
 ## Current limits
 
