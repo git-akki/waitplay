@@ -81,7 +81,8 @@ function pickThumbnail(thumbnails) {
 }
 
 class YouTubeOAuthService {
-  constructor(userDataPath) {
+  constructor(userDataPath, { publicClientId = '' } = {}) {
+    this.publicClientId = String(publicClientId || '').trim();
     this.storePath = path.join(userDataPath, 'waitplay-oauth.json');
     this.cachePath = path.join(userDataPath, 'waitplay-feed-cache.json');
     this.store = this._loadStore();
@@ -171,9 +172,12 @@ class YouTubeOAuthService {
   }
 
   getAuthStatus() {
+    const clientId = this.store.clientId || this.publicClientId;
     return {
-      hasCredentials: Boolean(this.store.clientId),
-      clientId: this.store.clientId,
+      hasCredentials: Boolean(clientId),
+      clientId,
+      usingPublicClient: Boolean(this.publicClientId && !this.store.clientId),
+      hasPublicClient: Boolean(this.publicClientId),
       hasClientSecret: Boolean(this.store.clientSecret),
       signedIn: Boolean(this.store.refreshToken || this.store.accessToken),
       channel: this.store.channel,
@@ -186,6 +190,14 @@ class YouTubeOAuthService {
     const cleanSecret = String(clientSecret || '').trim();
     if (!cleanId) {
       throw new Error('Client ID is required.');
+    }
+    if (cleanId !== this.store.clientId) {
+      this.cancelActiveSignIn();
+      this._clearCache();
+      this.store.accessToken = '';
+      this.store.refreshToken = '';
+      this.store.expiresAt = 0;
+      this.store.channel = null;
     }
     this.store.clientId = cleanId;
     if (cleanSecret) {
@@ -211,6 +223,14 @@ class YouTubeOAuthService {
       throw new Error('This looks like a Web OAuth client. Create a "Desktop app" OAuth Client ID in Google Cloud Console.');
     }
 
+    if (clientId !== this.store.clientId) {
+      this.cancelActiveSignIn();
+      this._clearCache();
+      this.store.accessToken = '';
+      this.store.refreshToken = '';
+      this.store.expiresAt = 0;
+      this.store.channel = null;
+    }
     this.store.clientId = clientId;
     this.store.clientSecret = clientSecret;
     this._saveStore();
@@ -266,7 +286,8 @@ class YouTubeOAuthService {
   }
 
   async startSignIn() {
-    if (!this.store.clientId) {
+    const clientId = this.store.clientId || this.publicClientId;
+    if (!clientId) {
       throw new Error('Add your Google Desktop OAuth Client ID first.');
     }
 
@@ -351,13 +372,13 @@ class YouTubeOAuthService {
           const address = server.address();
           const redirectUri = `http://127.0.0.1:${address.port}/oauth/callback`;
           const tokenParams = {
-            client_id: this.store.clientId,
+            client_id: clientId,
             code,
             code_verifier: verifier,
             grant_type: 'authorization_code',
             redirect_uri: redirectUri,
           };
-          if (this.store.clientSecret) {
+          if (this.store.clientId && this.store.clientSecret) {
             tokenParams.client_secret = this.store.clientSecret;
           }
 
@@ -412,7 +433,7 @@ class YouTubeOAuthService {
         const redirectUri = `http://127.0.0.1:${address.port}/oauth/callback`;
 
         const authUrl = new URL(OAUTH_AUTH_ENDPOINT);
-        authUrl.searchParams.set('client_id', this.store.clientId);
+        authUrl.searchParams.set('client_id', clientId);
         authUrl.searchParams.set('redirect_uri', redirectUri);
         authUrl.searchParams.set('response_type', 'code');
         authUrl.searchParams.set('scope', OAUTH_SCOPE);
@@ -443,11 +464,11 @@ class YouTubeOAuthService {
     }
 
     const tokenParams = {
-      client_id: this.store.clientId,
+      client_id: this.store.clientId || this.publicClientId,
       grant_type: 'refresh_token',
       refresh_token: this.store.refreshToken,
     };
-    if (this.store.clientSecret) {
+    if (this.store.clientId && this.store.clientSecret) {
       tokenParams.client_secret = this.store.clientSecret;
     }
 

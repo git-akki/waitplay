@@ -31,7 +31,9 @@ In another terminal, check the bridge:
 curl http://127.0.0.1:4545/health
 ```
 
-WaitPlay starts in the lower-right corner. Smart Normal can use YouTube search without an account. Smart Scroll, API-backed Smart cards, and My Feed require each user to connect their own account; follow [YouTube account setup](docs/youtube-setup.md).
+WaitPlay starts in the lower-right corner. Smart Normal can use YouTube search without an account. For Smart Scroll, API-backed Smart cards, and My Feed, open **My Feed → Continue with Google** and grant read-only YouTube access. No API key or Google Cloud project is needed. See [YouTube account setup](docs/youtube-setup.md) for privacy and advanced options.
+
+Google's verification of the shared OAuth app is pending. Until it is approved, Google may show an unverified-app warning and limit the number of accounts that can connect. You can use your own Desktop OAuth client from the advanced sign-in option.
 
 ## Connect your agent
 
@@ -70,6 +72,8 @@ npm start
 ```
 
 Start with [AGENTS.md](AGENTS.md) for the architecture and agent contribution rules, [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, and [SECURITY.md](SECURITY.md) for reporting security issues. Licensed under [MIT](LICENSE).
+
+[WaitPlay site](https://git-akki.github.io/waitplay/) · [Privacy policy](https://git-akki.github.io/waitplay/privacy.html)
 
 ## Current limits
 

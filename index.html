@@ -129,6 +129,7 @@
                 <input type="password" id="input-client-secret" placeholder="Client Secret (optional)" autocomplete="off" spellcheck="false" />
                 <button type="submit" class="glass-sub-btn">Save</button>
               </form>
+              <button type="button" class="subtle-link hidden" id="btn-use-default-client">Use WaitPlay sign-in instead</button>
               <p class="oauth-error hidden" id="oauth-setup-error"></p>
               <button type="button" class="subtle-link" id="btn-open-console">Google Cloud Console ↗</button>
             </div>
@@ -142,14 +143,16 @@
                 </svg>
               </div>
               <h1 class="oauth-title" id="oauth-signin-title">Sign In</h1>
+              <p class="oauth-help">Connect your Google account for your YouTube subscriptions, likes, playlists, and Smart Scroll. WaitPlay requests read-only access.</p>
               <button type="button" class="glass-cta" id="btn-google-signin">
-                Continue in Browser
+                Continue with Google
               </button>
               <button type="button" class="glass-sub-btn hidden" id="btn-cancel-signin">
                 Cancel
               </button>
               <p class="oauth-error hidden" id="oauth-signin-error"></p>
-              <button type="button" class="subtle-link" id="btn-edit-creds">Change credentials</button>
+              <button type="button" class="subtle-link" id="btn-privacy-policy">Privacy policy ↗</button>
+              <button type="button" class="subtle-link" id="btn-edit-creds">Use your own Google client</button>
             </div>
 
             <!-- Signed-In Visual Grid -->

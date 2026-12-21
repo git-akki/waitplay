@@ -5,6 +5,7 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const { YouTubeOAuthService } = require('./youtube-oauth');
+const { clientId: publicGoogleClientId } = require('./public-oauth-client.json');
 const { SmartContextEngine, isSameTopic } = require('./context-engine');
 
 const BRIDGE_HOST = '127.0.0.1';
@@ -915,7 +916,7 @@ if (!gotSingleInstanceLock) {
     const userDataPath = app.getPath('userData');
     stateStorePath = path.join(userDataPath, 'waitplay-state.json');
     loadPersistedState();
-    youtubeOAuth = new YouTubeOAuthService(userDataPath);
+    youtubeOAuth = new YouTubeOAuthService(userDataPath, { publicClientId: publicGoogleClientId });
     contextEngine = new SmartContextEngine(userDataPath);
     configureYouTubeSession();
     const winBounds = await getFrontmostWindowBounds();

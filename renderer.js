@@ -59,7 +59,9 @@ const oauthForm = document.getElementById('oauth-form');
 const inputClientId = document.getElementById('input-client-id');
 const inputClientSecret = document.getElementById('input-client-secret');
 const btnImportJson = document.getElementById('btn-import-json');
+const btnUseDefaultClient = document.getElementById('btn-use-default-client');
 const btnOpenConsole = document.getElementById('btn-open-console');
+const btnPrivacyPolicy = document.getElementById('btn-privacy-policy');
 const oauthSetupError = document.getElementById('oauth-setup-error');
 
 const oauthSigninView = document.getElementById('oauth-signin-view');
@@ -463,6 +465,7 @@ function renderFeedAuthState() {
 
   if (!oauthStatus.hasCredentials || editingCreds) {
     inputClientId.value = oauthStatus.clientId || '';
+    btnUseDefaultClient.classList.toggle('hidden', !oauthStatus.hasPublicClient);
     oauthSetupView.classList.remove('hidden');
     return;
   }
@@ -1479,6 +1482,17 @@ oauthForm.addEventListener('submit', async (e) => {
 btnEditCreds.addEventListener('click', () => {
   editingCreds = true;
   showError(oauthSigninError, '');
+  renderFeedAuthState();
+});
+
+btnPrivacyPolicy.addEventListener('click', () => {
+  window.waitplayAPI.openExternal('https://git-akki.github.io/waitplay/privacy.html');
+});
+
+btnUseDefaultClient.addEventListener('click', async () => {
+  const result = await window.waitplayAPI.signOutGoogle({ clearCredentials: true });
+  if (result?.status) oauthStatus = result.status;
+  editingCreds = false;
   renderFeedAuthState();
 });
 

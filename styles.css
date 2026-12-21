@@ -1307,6 +1307,14 @@ button:focus-visible {
   letter-spacing: -0.02em;
 }
 
+.oauth-help {
+  margin: 0 0 4px;
+  max-width: 290px;
+  color: rgba(245, 248, 255, 0.68);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .oauth-form {
   width: 100%;
   display: flex;

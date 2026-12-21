@@ -219,6 +219,27 @@ test('YouTubeOAuthService persists disk cache and serves stale data on API error
   }
 });
 
+test('public OAuth client is the default while a user client can override it', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'waitplay-public-oauth-test-'));
+  try {
+    const { YouTubeOAuthService } = require('../youtube-oauth');
+    const svc = new YouTubeOAuthService(tmpDir, { publicClientId: 'public.apps.googleusercontent.com' });
+    assert.equal(svc.getAuthStatus().clientId, 'public.apps.googleusercontent.com');
+    assert.equal(svc.getAuthStatus().usingPublicClient, true);
+    svc.saveCredentials({ clientId: 'custom.apps.googleusercontent.com', clientSecret: '' });
+    assert.equal(svc.getAuthStatus().clientId, 'custom.apps.googleusercontent.com');
+    assert.equal(svc.getAuthStatus().usingPublicClient, false);
+    svc.store.refreshToken = 'token-for-custom-client';
+    svc.saveCredentials({ clientId: 'another.apps.googleusercontent.com', clientSecret: '' });
+    assert.equal(svc.getAuthStatus().signedIn, false);
+    svc.signOut({ clearCredentials: true });
+    assert.equal(svc.getAuthStatus().clientId, 'public.apps.googleusercontent.com');
+    assert.equal(svc.getAuthStatus().hasCredentials, true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('subscription request mapper limits concurrency and preserves result order', async () => {
   const { mapSettledWithLimit } = require('../youtube-oauth');
   let active = 0;
